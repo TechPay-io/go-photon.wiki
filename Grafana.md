@@ -24,33 +24,33 @@ In this tutorial, we'll set up your Photon client to push data to InfluxDB to cr
 
 First, let's download and install InfluxDB. Various download options can be found at [Influxdata release page](https://portal.influxdata.com/downloads/). Pick the one that suits your environment. You can also install it from a repository. For example in Debian 10.4 based distribution:
 
-> $ sudo apt update -y && sudo apt upgrade -y
-> $ sudo apt install curl
-> $ curl -s https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-> $ source /etc/os-release
-> $ echo "deb https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
-> $ sudo apt-get install influxdb -y
-> $ sudo systemctl unmask influxdb.service
-> $ sudo systemctl enable influxdb
-> $ sudo systemctl start influxdb
-> $ sudo apt install influxdb-client
+`$ sudo apt update -y && sudo apt upgrade -y`
+`$ sudo apt install curl`
+`$ curl -s https://repos.influxdata.com/influxdb.key | sudo apt-key add -`
+`$ source /etc/os-release`
+`$ echo "deb https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list`
+`$ sudo apt-get install influxdb -y`
+`$ sudo systemctl unmask influxdb.service`
+`$ sudo systemctl enable influxdb`
+`$ sudo systemctl start influxdb`
+`$ sudo apt install influxdb-client`
 
 After successfully installing InfluxDB, make sure it's running on background. By default, it is reachable at localhost:8086. Before using influx client, you have to create new user with admin privileges. This user will serve for high level management, creating databases and users.
 
-> curl -XPOST "http://localhost:8086/query" --data-urlencode "q=CREATE USER techpay WITH PASSWORD 'techpay' WITH ALL PRIVILEGES"
+`curl -XPOST "http://localhost:8086/query" --data-urlencode "q=CREATE USER techpay WITH PASSWORD 'techpay' WITH ALL PRIVILEGES"`
 
 Now you can use influx client to enter [influxDB shell](https://docs.influxdata.com/influxdb/v1.8/tools/shell/) with this user.
 
-> $ influx -username 'techpay' -password 'techpay'
+`$ influx -username 'techpay' -password 'techpay'`
 
 Directly communicating with InfluxDB in its shell, you can create database and user for photon metrics.
 
-> create database photon
+`create database photon`
 
 Verify created entries with:
 
-> show databases
-> show users
+`show databases`
+`show users`
 
 You cam leave InfluxDB shell by input exit into the command.
 
@@ -60,23 +60,23 @@ InfluxDB is running and configured to store metrics from Photon.
 
 After setting up database, we need to enable metrics collection in Photon. Pay attention to METRICS AND STATS OPTIONS in photon --help. Multiple options can be found there, in this case we want Photon to push data into InfluxDB. Basic setup specifies endpoint where InfluxDB is reachable and authentication for the database.
 
-> nohup ./build/photon --genesis mainnet.g --metrics --metrics.influxdb --metrics.influxdb.database "photon" --metrics.influxdb.username "techpay" --metrics.influxdb.password "techpay" &
+`nohup ./build/photon --genesis mainnet.g --metrics --metrics.influxdb --metrics.influxdb.database "photon" --metrics.influxdb.username "techpay" --metrics.influxdb.password "techpay" &`
 
 You can verify that Photon is successfully pushing data, for instance by listing metrics in database. In InfluxDB shell:
 
-> use photon
-> show measurements
+`use photon`
+`show measurements`
 
 ## SETTING UP GRAFANA
 
 Next step is installing Grafana which will interpret data graphically. Follow installation process for your environment in Grafana documentation. Make sure to install OSS version if you don't want otherwise. Example installation steps for Debian 10.4 distributions using repository:
 
-`$ curl -tlsv1.3 --proto =https -sL https://packages.grafana.com/gpg.key | sudo apt-key add -`
-`$ echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list`
-`$ sudo apt update`
-`$ sudo apt install grafana`
-`$ sudo systemctl enable grafana-server`
-`$ sudo systemctl start grafana-server`
+`$ curl -tlsv1.3 --proto =https -sL https://packages.grafana.com/gpg.key | sudo apt-key add -``
+`$ echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list``
+`$ sudo apt update``
+`$ sudo apt install grafana``
+`$ sudo systemctl enable grafana-server``
+`$ sudo systemctl start grafana-server``
 
 When you've got Grafana running, it should be reachable at localhost:3000. Use your preferred browser to access this path, then login with the default credentials (user: admin and password: admin). When prompted, change the default password and save.
 
