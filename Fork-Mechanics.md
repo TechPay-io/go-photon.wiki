@@ -21,4 +21,4 @@ To protect the consensus from forks, the stricter forklessCause relation is used
 
 When a fork pair gets confirmed, the validator gets slashed.
 
-See attack page for more detailed information on these and other protections related to forks.
+See [attack](https://github.com/TechPay-io/go-photon/wiki/Attack) page for more detailed information on these and other protections related to forks.
