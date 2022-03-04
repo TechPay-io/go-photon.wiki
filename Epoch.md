@@ -4,10 +4,10 @@ Sirius's event structure is a DAG of events. To optimize storage and retrieval, 
 
 Each epoch is sealed when one of the below conditions is satisfied:
 
-*     Epoch has spent >= MaxEpochGas of gas power
-*     Epoch lasts for a duration >= MaxEpochDuration
-*     At least one cheater is confirmed in this block
-*     Epoch sealing is requested by the NodeDriver contract
+*  Epoch has spent >= MaxEpochGas of gas power
+*  Epoch lasts for a duration >= MaxEpochDuration
+*  At least one cheater is confirmed in this block
+*  Epoch sealing is requested by the NodeDriver contract
 
 When an epoch gets sealed, its inner epoch index get pruned, and new events of the sealed epochs are ignored. Each epoch is forming a separate DAG, and thus parents from other epochs are not allowed.
 
