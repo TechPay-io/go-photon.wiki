@@ -7,7 +7,8 @@ In this wiki, we may use `event` and `event block` interchangeably. Do not confu
 Each event is a signed consensus message by a validator sent to the network, which states that: `I have observed and have validated the following past events (and their parents), which are included as parents of this event. I originate the transactions list belonging to this event.`
 
 A combination of such messages are used to compute the final order of transactions, which is exactly the same on all the nodes, regardless of network delays, clock drifts, and malicious validators. This is done by the aBFT consensus algorithm.
-Event structure
+
+### Event structure
 
 * event.Epoch - epoch number (see epoch). Not less than 1.
 * event.Seq - sequence number. Equal to self-parent’s seq + 1, if no self-parent, then 1.
@@ -23,6 +24,8 @@ Event structure
 * event.TxHash - Merkle tree root of event transactions.
 * event.Transactions - list of originated transactions.
 * event.Sig - ECDSA256 secp256k validator's signature in the R/S format (64 bytes).
+
+### Graph example
 
 ![roots1](https://user-images.githubusercontent.com/81007128/156753089-1e3d555e-aa11-4f76-a23a-c13db14e2162.png)
 
