@@ -1,11 +1,11 @@
 ## Origination of transactions
 
-In the current implementation of Lachesis, transactions are first sent into a transaction pool (tx pool). This implementation choice is just like the one being used in conventional blockchains (like Bitcoin or Ethereum).
+In the current implementation of Sirius, transactions are first sent into a transaction pool (tx pool). This implementation choice is just like the one being used in conventional blockchains (like Bitcoin or Ethereum).
 
 Transaction is called originated when it's included into an event block, check out consensus algorithm. The node that creates the event block containing the transaction is called the transaction's originator.
 
 ### Conflicting transactions
-Unlike conventional blockchains, nodes in Lachesis don't create nor exchange blocks (of the final chain) directly. Instead, transactions are packed into blocks independently based on calculation from events. When a transaction is being originated (included), the validator doesn't yet know exactly the final order which this transaction and some of its previous transactions will be assigned. The final order will be determined by Lachesis consensus engine.
+Unlike conventional blockchains, nodes in Sirius don't create nor exchange blocks (of the final chain) directly. Instead, transactions are packed into blocks independently based on calculation from events. When a transaction is being originated (included), the validator doesn't yet know exactly the final order which this transaction and some of its previous transactions will be assigned. The final order will be determined by Sirius consensus engine.
 
 Due to the nature of asynchrony, some originated transactions may fail some checks after they are confirmed, for example, if they conflicted with other transactions from the same sender, or because of occupying tx nonce or insufficient fund to pay the fee. If a confirmed transaction fails to meet the requirements, then transaction gets skipped. Skipped transactions are stored within events but don't get indexed - it's impossible to retrieve them from API by hash, just like if they never were originated. Skipped transactions don't consume sender's fee, but do consume originator's gas power as a penalty for originating a conflicting transaction.
 
@@ -37,7 +37,7 @@ The chance of originating a conflicting transaction is possible but very low.
 The clocks on different validators don't need to match, because relative local time (now - tx arrival time) is used, instead of absolute time.
 
 ### Reasoning of tx pool
-The current Lachesis implementation uses transaction pool (txpool), because it has several advantages over direct submission of transactions into a validator (such method is used by some other DAG aBFT protocols):
+The current Sirius implementation uses transaction pool (txpool), because it has several advantages over direct submission of transactions into a validator (such method is used by some other DAG pBFT protocols):
 
 *   User (or wallet client) doesn't need to choose a validator, the validators will decide themselves. It makes implementation of a wallet simpler.
 *   User doesn't need to know validator's IP to submit the transaction. It allows validator to hide his IP behind sentry nodes as a DoS protection.
