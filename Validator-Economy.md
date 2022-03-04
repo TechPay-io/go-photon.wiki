@@ -1,10 +1,9 @@
 # Validator Economy
-***
 
 In this wiki, we may use event and event block interchangeably. Do not confuse event block and block - those are different terms.
 
 ## Economy scores
-***
+
 A validator's reward is weighted by 2 independent numbers: transactions reward weight and base reward weight.
 
     transactions reward weight: share of transaction fees that the validator will receive at the end of epoch.
@@ -40,7 +39,6 @@ Base rewards are distributed between validators proportional to their base rewar
 Reward between validator and his delegators is distributed proportional to their stake, with exception that delegator pays 15% of his rewards to validator (as a validator commission).
 
 ## Downtime
-***
 
 Downtime is calculated as a difference time of last block-time of last block where validator had at least 1 event.
 
