@@ -35,3 +35,11 @@ This algorithm implies that Alice's transactions capacity is limited by TxTurnNo
 The chance of originating a conflicting transaction is possible but very low.
 
 The clocks on different validators don't need to match, because relative local time (now - tx arrival time) is used, instead of absolute time.
+
+### Reasoning of tx pool
+The current Lachesis implementation uses transaction pool (txpool), because it has several advantages over direct submission of transactions into a validator (such method is used by some other DAG aBFT protocols):
+
+*   User (or wallet client) doesn't need to choose a validator, the validators will decide themselves. It makes implementation of a wallet simpler.
+*   User doesn't need to know validator's IP to submit the transaction. It allows validator to hide his IP behind sentry nodes as a DoS protection.
+*   User doesn't need to re-submit the transaction if chosen validator is offline or failed to originate the transaction. The network itself will assign a different validator after TxTurnPeriod. Hence, it improves the fault tolerance of the transactions submitting.
+*   User has no opportunity to secretly send conflicting transactions to multiple validators simultaneously, provoking them to originate conflicting transactions.
